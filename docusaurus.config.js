@@ -35,9 +35,10 @@ const config = {
   customFields: {
     LD_CLIENT_ID: process.env.LD_CLIENT_ID,
     VERCEL_ENV: process.env.VERCEL_ENV,
-    DASHBOARD_PREVIEW_URL: process.env.DASHBOARD_PREVIEW_URL,
+    DASHBOARD_URL: process.env.DASHBOARD_URL || 'http://localhost:3000',
     SENTRY_KEY: process.env.SENTRY_KEY,
     GF_SURVEY_KEY: process.env.GF_SURVEY_KEY,
+    LINEA_ENS_URL: process.env.LINEA_ENS_URL,
   },
 
   trailingSlash: true,
@@ -65,24 +66,9 @@ const config = {
       "classic",
       {
         docs: {
-          path: "wallet",
-          routeBasePath: "wallet",
-          sidebarPath: require.resolve("./wallet-sidebar.js"),
-          breadcrumbs: false,
-          admonitions: {
-            keywords: [
-              "info",
-              "success",
-              "danger",
-              "note",
-              "tip",
-              "warning",
-              "important",
-              "caution",
-              "security",
-              "flaskOnly",
-            ],
-          },
+          id: "docs",
+          path: "docs",
+          routeBasePath: "/",
           editUrl: "https://github.com/MetaMask/metamask-docs/edit/main/",
           sidebarPath: false,
           breadcrumbs: false,
@@ -151,18 +137,43 @@ const config = {
         editUrl: "https://github.com/MetaMask/metamask-docs/edit/main/",
         sidebarPath: require.resolve("./wallet-sidebar.js"),
         breadcrumbs: false,
+        admonitions: {
+          keywords: [
+            "info",
+            "success",
+            "danger",
+            "note",
+            "tip",
+            "warning",
+            "important",
+            "caution",
+            "security",
+            "flaskOnly",
+          ],
+        },
         sidebarItemsGenerator: async function ({ defaultSidebarItemsGenerator, ...args }) {
           const sidebarItems = await defaultSidebarItemsGenerator(args);
-          const dymanicItems = await fetchAndGenerateDynamicSidebarItems(
+          const dynamicItems = await fetchAndGenerateDynamicSidebarItems(
             MM_RPC_URL,
             MM_REF_PATH,
             NETWORK_NAMES.metamask
           )
           if (args.item.dirName === "reference/json-rpc-methods") {
-            return [...sidebarItems, ...dymanicItems]
+            return [...sidebarItems, ...dynamicItems]
           }
           return sidebarItems;
         }
+      },
+    ],
+    [
+      "@docusaurus/plugin-content-docs",
+      {
+        id: "sdk",
+        path: "sdk",
+        routeBasePath: "sdk",
+        editUrl: "https://github.com/MetaMask/metamask-docs/edit/main/",
+        sidebarPath: require.resolve("./sdk-sidebar.js"),
+        breadcrumbs: false,
       },
     ],
     "./src/plugins/plugin-json-rpc.ts",
@@ -193,8 +204,12 @@ const config = {
         },
         items: [
           {
+            to: "sdk",
+            label: "SDK",
+          },
+          {
             to: "wallet",
-            label: "Wallet",
+            label: "Wallet API",
           },
           {
             to: "snaps",
@@ -209,7 +224,7 @@ const config = {
             label: "Developer tools",
             items: [
               {
-                label: "Infura dashboard",
+                label: "Developer dashboard",
                 to: "developer-tools/dashboard",
               },
               {
@@ -259,6 +274,10 @@ const config = {
             title: "Documentation",
             items: [
               {
+                label: "SDK",
+                to: "/sdk",
+              },
+              {
                 label: "Wallet",
                 to: "/wallet",
               },
@@ -282,6 +301,10 @@ const config = {
               {
                 label: "Documentation GitHub",
                 href: "https://github.com/MetaMask/metamask-docs",
+              },
+              {
+                label: "MetaMask Mobile GitHub",
+                href: "https://github.com/MetaMask/metamask-mobile",
               },
               {
                 label: "MetaMask wallet GitHub",
@@ -350,7 +373,7 @@ const config = {
         appId: "AWX4QVM59R",
 
         // Public API key: it is safe to commit it
-        apiKey: "6095a25a6824bfa909fa0692e6847ec4",
+        apiKey: "861f327c200a8eab62a28ee1396f90de",
 
         indexName: "mm--v2-staging",
 

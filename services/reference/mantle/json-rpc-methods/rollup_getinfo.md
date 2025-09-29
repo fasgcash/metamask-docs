@@ -5,7 +5,7 @@ description: rollup_getInfo API method
 import Tabs from "@theme/Tabs";
 import TabItem from "@theme/TabItem";
 
-# rollup_getInfo
+# `rollup_getInfo`
 
 Returns the information about a node.
 
@@ -24,16 +24,16 @@ Node information object:
   - `queueIndex`: Index in the canonical transaction chain of the last L1 to L2 message ingested.
   - `index`: Index of the last L2 transaction processed.
   - `verifiedIndex`: Index of the last transaction that was ingested from a batch that was posted
-    the to L1.
+     to L1.
 
 ## Example
 
-Replace `<YOUR-API-KEY>` with an API key from your [Infura dashboard](https://infura.io/dashboard).
+Replace `<YOUR-API-KEY>` with an API key from your [MetaMask Developer dashboard](https://developer.metamask.io/).
 
 ### Request
 
 <Tabs>
-  <TabItem value="cURL" label="cURL" default>
+  <TabItem value="curl" label="curl" default>
 
 ```bash
 curl https://mantle-mainnet.infura.io/v3/<YOUR-API-KEY> \

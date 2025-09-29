@@ -5,7 +5,7 @@ description: debug_traceBlockByNumber API method
 import Tabs from "@theme/Tabs";
 import TabItem from "@theme/TabItem";
 
-# debug_traceBlockByNumber
+# `debug_traceBlockByNumber`
 
 Returns tracing results by executing all transactions in the specified block number.
 
@@ -14,25 +14,25 @@ Returns tracing results by executing all transactions in the specified block num
 - `blockNumber`: (string) _[required]_ block number as a hexadecimal string, or one of the string tags `latest`, `earliest`
   , or `pending`, as [described in the default block parameters](https://ethereum.org/en/developers/docs/apis/json-rpc/#default-block).
 - Optional tracing options object with the following fields:
-  - `tracer`: (string) _[optional]_ type of tracer. Supports [`callTracer`](index.md#calltracer) or
-    [`prestateTracer`](index.md##prestatetracer).
+  - `tracer`: (string) _[optional]_ type of tracer. Supports [`callTracer`](../debug/index.md#calltracer) or
+    [`prestateTracer`](../debug/index.md#prestatetracer).
   - `tracerConfig`: (object) _[optional]_ tracer configuration options:
     - `onlyTopCall`: (boolean) _[optional]_ when `true`, will only trace the primary (top-level) call and not any
       sub-calls. It eliminates the additional processing for each call frame.
 
 ## Returns
 
-Depending on the specified tracer type, returns a [`callTracer`](index.md##calltracer) object or
-[`prestateTracer`](index.md#prestatetracer) object.
+Depending on the specified tracer type, returns a [`callTracer`](../debug/index.md#calltracer) object or
+[`prestateTracer`](../debug/index.md#prestatetracer) object.
 
 ## Example
 
-Replace `<YOUR-API-KEY>` with an API key from your [Infura dashboard](https://infura.io/dashboard).
+Replace `<YOUR-API-KEY>` with an API key from your [MetaMask Developer dashboard](https://developer.metamask.io/).
 
 ### Request
 
 <Tabs>
-  <TabItem value="cURL" label="cURL" default>
+  <TabItem value="curl" label="curl" default>
 
 ```bash
 curl https://scroll-mainnet.infura.io/v3/<YOUR-API-KEY> \

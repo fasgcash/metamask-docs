@@ -1,6 +1,5 @@
 ---
 description: See the Starknet Snap API reference.
-sidebar_position: 1
 ---
 
 import Tabs from "@theme/Tabs";
@@ -17,7 +16,7 @@ which supports all Starknet Snap API methods.
 
 :::note
 
-We recommend using [EIP-6963](../../concepts/wallet-interoperability.md/#eip-6963-interfaces) for detecting the MetaMask wallet when using the `wallet_invokeSnap` approach. This ensures better interoperability and improved wallet integration.
+We recommend using [EIP-6963](../../concepts/wallet-interoperability.md#eip-6963-interfaces) for detecting the MetaMask wallet when using the `wallet_invokeSnap` approach. This ensures better interoperability and improved wallet integration.
 :::
 
 :::note
@@ -283,7 +282,7 @@ Gets the estimated gas fee for calling a method on any contract.
   to estimate the fee for.
   Each invocation represents a contract call.
 - `chainId`: `string` - The chain ID of the target Starknet network.
-  If not provided, the default is the Starknet Goerli testnet.
+  If not provided, the default is the Starknet Sepolia testnet.
 - `details`: `object` - (Optional) The [universal details](https://starknetjs.com/docs/API/interfaces/types.EstimateFeeDetails)
   associated with the invocations, such as nonce and version.
 

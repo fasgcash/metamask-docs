@@ -10,133 +10,16 @@ const sidebar = {
     },
     {
       type: "category",
-      label: "Connect to MetaMask",
-      link: { type: "doc", id: "connect/index" },
-      items: [
-        {
-          type: "category",
-          label: "MetaMask SDK",
-          link: { type: "doc", id: "connect/metamask-sdk/index" },
-          items: [
-            {
-              type: "category",
-              label: "JavaScript",
-              link: { type: "doc", id: "connect/metamask-sdk/javascript/index" },
-              collapsible: true,
-              collapsed: true,
-              items: [
-                {
-                  type: "category",
-                  label: "React",
-                  collapsible: true,
-                  collapsed: true,
-                  link: { type: "doc", id: "connect/metamask-sdk/javascript/react/index" },
-                  items: [
-                    {
-                      type: "doc",
-                      label: "React UI",
-                      id: "connect/metamask-sdk/javascript/react/react-ui"
-                    },
-                  ],
-                },
-                {
-                  type: "doc",
-                  label: "Pure JavaScript",
-                  id: "connect/metamask-sdk/javascript/pure-js"
-                },
-                {
-                  type: "doc",
-                  label: "Other web frameworks",
-                  id: "connect/metamask-sdk/javascript/other-web-frameworks"
-                },
-                {
-                  type: "doc",
-                  label: "Node.js",
-                  id: "connect/metamask-sdk/javascript/nodejs"
-                },
-                {
-                  type: "doc",
-                  label: "Electron",
-                  id: "connect/metamask-sdk/javascript/electron"
-                },
-              ],
-            },
-            {
-              type: "category",
-              label: "Mobile",
-              collapsible: true,
-              collapsed: true,
-              link: { type: "doc", id: "connect/metamask-sdk/mobile/index" },
-              items: [
-                {
-                  type: "doc",
-                  label: "iOS",
-                  id: "connect/metamask-sdk/mobile/ios"
-                },
-                {
-                  type: "doc",
-                  label: "Android",
-                  id: "connect/metamask-sdk/mobile/android"
-                },
-                {
-                  type: "doc",
-                  label: "React Native",
-                  id: "connect/metamask-sdk/mobile/react-native"
-                },
-              ],
-            },
-            {
-              type: "category",
-              label: "Gaming",
-              collapsible: true,
-              collapsed: true,
-              link: { type: "doc", id: "connect/metamask-sdk/gaming/index" },
-              items: [
-                {
-                  type: "doc",
-                  label: "Unity",
-                  id: "connect/metamask-sdk/gaming/unity"
-                }
-              ],
-            },
-          ],
-          collapsible: true,
-          collapsed: true,
-        },
-        {
-          type: "category",
-          label: "Third-party libraries",
-          items: [
-            {
-              type: "doc",
-              label: "Wagmi",
-              id: "connect/3rd-party-libraries/wagmi"
-            },
-            {
-              type: "doc",
-              label: "Web3-Onboard",
-              id: "connect/3rd-party-libraries/web3-onboard"
-            },
-          ],
-          collapsible: true,
-          collapsed: true,
-        },
-        {
-          type: "doc",
-          label: "Wallet API",
-          id: "connect/wallet-api",
-        },
-      ],
+      label: "How to",
       collapsible: true,
       collapsed: false,
-    },
-    {
-      type: "category",
-      label: "How to",
       link: { type: "generated-index", slug: "/how-to" },
-      collapsible: true,
-      collapsed: true,
       items: [
+        {
+          type: "doc",
+          label: "Connect to MetaMask",
+          id: "how-to/connect"
+        },
         {
           type: "doc",
           label: "Access a user's accounts",
@@ -145,9 +28,9 @@ const sidebar = {
         {
           type: "category",
           label: "Manage networks",
-          link: { type: "generated-index", slug: "/how-to/manage-networks" },
           collapsible: true,
           collapsed: true,
+          link: { type: "generated-index", slug: "/how-to/manage-networks" },
           items: [
             {
               type: "doc",
@@ -158,21 +41,21 @@ const sidebar = {
               type: "doc",
               label: "Add a network",
               id: "how-to/manage-networks/add-network"
+            },
+            {
+              type: "doc",
+              label: "Interact with multiple networks",
+              id: "how-to/manage-networks/use-multichain"
             }
           ]
         },
         {
           type: "category",
           label: "Sign data",
-          link: { type: "doc", id: "how-to/sign-data/index" },
           collapsible: true,
           collapsed: true,
+          link: { type: "doc", id: "how-to/sign-data/index" },
           items: [
-            {
-              type: "doc",
-              label: "Connect and sign",
-              id: "how-to/sign-data/connect-and-sign"
-            },
             {
               type: "doc",
               label: "Sign in with Ethereum",
@@ -186,21 +69,11 @@ const sidebar = {
           id: "how-to/send-transactions"
         },
         {
-          type: "doc",
-          label: "Make read-only requests",
-          id: "how-to/make-read-only-requests"
-        },
-        {
-          type: "doc",
-          label: "Batch JSON-RPC requests",
-          id: "how-to/batch-json-rpc-requests"
-        },
-        {
           type: "category",
           label: "Display in MetaMask",
-          link: { type: "generated-index", slug: "/how-to/display" },
           collapsible: true,
           collapsed: true,
+          link: { type: "generated-index", slug: "/how-to/display" },
           items: [
             {
               type: "doc",
@@ -216,11 +89,6 @@ const sidebar = {
               type: "doc",
               label: "Display a dapp icon",
               id: "how-to/display/icon"
-            },
-            {
-              type: "doc",
-              label: "Display custom modals",
-              id: "how-to/display/custom-modals"
             }
           ]
         },
@@ -232,16 +100,14 @@ const sidebar = {
         {
           type: "category",
           label: "Use non-EVM networks",
-          link: { type: "doc", id: "how-to/use-non-evm-networks/index" },
           collapsible: true,
           collapsed: true,
+          link: { type: "doc", id: "how-to/use-non-evm-networks/index" },
           items: [
             {
               type: "category",
               label: "Use Starknet",
               link: { type: "doc", id: "how-to/use-non-evm-networks/starknet/index" },
-              collapsible: true,
-              collapsed: true,
               items: [
                 {
                   type: "doc",
@@ -270,6 +136,11 @@ const sidebar = {
                 },
                 {
                   type: "doc",
+                  label: "Create a simple Starknet dapp",
+                  id: "how-to/use-non-evm-networks/starknet/create-a-simple-starknet-dapp"
+                },
+                {
+                  type: "doc",
                   label: "Troubleshoot",
                   id: "how-to/use-non-evm-networks/starknet/troubleshoot"
                 },
@@ -279,59 +150,6 @@ const sidebar = {
                   id: "how-to/use-non-evm-networks/starknet/about-get-starknet"
                 }
               ]
-            }
-          ]
-        },
-        {
-          type: "category",
-          label: "Use the Unity SDK",
-          link: { type: "doc", id: "how-to/use-unity-sdk/index" },
-          collapsible: true,
-          collapsed: true,
-          items: [
-            {
-              type: "doc",
-              label: "Connect and sign",
-              id: "how-to/use-unity-sdk/connect-and-sign"
-            },
-            {
-              type: "doc",
-              label: "Set up Infura",
-              id: "how-to/use-unity-sdk/infura"
-            },
-            {
-              type: "category",
-              label: "Interact with smart contracts",
-              link: { type: "doc", id: "how-to/use-unity-sdk/smart-contracts/index" },
-              collapsible: true,
-              collapsed: true,
-              items: [
-                {
-                  type: "doc",
-                  label: "Contract interface",
-                  id: "how-to/use-unity-sdk/smart-contracts/contract-interface"
-                },
-                {
-                  type: "doc",
-                  label: "Contract factory",
-                  id: "how-to/use-unity-sdk/smart-contracts/contract-factory"
-                },
-                {
-                  type: "doc",
-                  label: "Contract proxy class",
-                  id: "how-to/use-unity-sdk/smart-contracts/contract-proxy-class"
-                },
-                {
-                  type: "doc",
-                  label: "Contract provider",
-                  id: "how-to/use-unity-sdk/smart-contracts/contract-provider"
-                }
-              ]
-            },
-            {
-              type: "doc",
-              label: "Enable human-readable addresses",
-              id: "how-to/use-unity-sdk/dweb"
             }
           ]
         },
@@ -355,15 +173,10 @@ const sidebar = {
     {
       type: "category",
       label: "Concepts",
-      link: { type: "generated-index", slug: "/concepts" },
       collapsible: true,
       collapsed: true,
+      link: { type: "generated-index", slug: "/concepts" },
       items: [
-        {
-          type: "doc",
-          label: "Architecture",
-          id: "concepts/architecture"
-        },
         {
           type: "doc",
           label: "About the Wallet API",
@@ -371,13 +184,8 @@ const sidebar = {
         },
         {
           type: "doc",
-          label: "SDK connections",
-          id: "concepts/sdk-connections"
-        },
-        {
-          type: "doc",
-          label: "Android SDK architecture",
-          id: "concepts/android-sdk"
+          label: "About the Multichain API",
+          id: "concepts/multichain-api"
         },
         {
           type: "doc",
@@ -404,9 +212,9 @@ const sidebar = {
     {
       type: "category",
       label: "Tutorials",
-      link: { type: "generated-index", slug: "/tutorials" },
       collapsible: true,
       collapsed: true,
+      link: { type: "generated-index", slug: "/tutorials" },
       items: [
         {
           type: "doc",
@@ -433,21 +241,15 @@ const sidebar = {
       link: { type: "generated-index", slug: "/reference" },
       items: [
         {
-          type: "doc",
-          label: "JavaScript SDK options",
-          id: "reference/sdk-js-options",
-        },
-        {
-          type: "doc",
-          label: "Unity SDK API",
-          id: "reference/sdk-unity-api",
-        },
-        {
           type: "category",
           label: "Non-EVM APIs",
-          link: { type: "generated-index", slug: "/reference/non-evm-apis" },
-          collapsed: true,
           collapsible: true,
+          collapsed: true,
+          link: {
+            type: "generated-index",
+            slug: "/reference/non-evm-apis",
+            description: "Use the following APIs to interact with users' non-EVM accounts."
+          },
           items: [
             {
               type: "doc",
@@ -463,7 +265,16 @@ const sidebar = {
         },
         {
           type: "doc",
+          label: "Multichain API",
           id: "reference/multichain-api",
+        },
+        {
+          type: "category",
+          label: "JSON-RPC API",
+          collapsible: true,
+          collapsed: true,
+          link: { type: "doc",  id: "reference/json-rpc-methods/index" },
+          items: [{ type: "autogenerated", dirName: "reference/json-rpc-methods" }],
         },
       ],
     },

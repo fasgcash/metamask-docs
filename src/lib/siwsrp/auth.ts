@@ -1,4 +1,5 @@
 import { SDK } from "@metamask/profile-sync-controller";
+import { SDKProvider } from "@metamask/sdk";
 import jwt from "jsonwebtoken";
 
 type HydraEnv = {
@@ -14,7 +15,17 @@ export const AUTH_WALLET_PAIRING = 'auth.wallet.pairing'
 export const AUTH_WALLET_SESSION_NAME = 'auth.wallet.session'
 export const AUTH_WALLET_TOKEN = 'auth.wallet.token'
 export const AUTH_WALLET_PROJECTS = 'auth.wallet.projects'
-export const AUTH_WALLET_USER_PLAN = 'auth.wallet.uksTier'
+export const AUTH_WALLET_USER_PLAN = "auth.wallet.uksTier";
+export const AUTH_WALLET_ENS = "auth.wallet.ens";
+
+export const getWalletEns = () => {
+  return sessionStorage.getItem(AUTH_WALLET_ENS);
+};
+
+export const getUksTier = (): string => {
+  return sessionStorage.getItem(AUTH_WALLET_USER_PLAN);
+};
+
 
 const getHydraEnv = (env: string): HydraEnv => {
   const platform = Platform.INFURA;
@@ -36,11 +47,11 @@ const getHydraEnv = (env: string): HydraEnv => {
 
 const storage: SDK.AuthStorageOptions = {
   getLoginResponse: async () => {
-    const storedResponse = localStorage.getItem(AUTH_WALLET_SESSION_NAME);
+    const storedResponse = sessionStorage.getItem(AUTH_WALLET_SESSION_NAME);
     return storedResponse ? JSON.parse(storedResponse) : null;
   },
   setLoginResponse: async (val: SDK.LoginResponse) => {
-    localStorage.setItem(AUTH_WALLET_SESSION_NAME, JSON.stringify(val));
+    sessionStorage.setItem(AUTH_WALLET_SESSION_NAME, JSON.stringify(val));
   },
 };
 
@@ -56,12 +67,14 @@ const auth = (env: string) =>
     }
   );
 
-export const authenticateAndAuthorize = async (env: string) => {
+export const authenticateAndAuthorize = async (env: string, customProvider: SDKProvider) => {
   let accessToken: string, userProfile: SDK.UserProfile;
   try {
-    await auth(env).connectSnap();
-    accessToken = await auth(env).getAccessToken();
-    userProfile = await auth(env).getUserProfile();
+    const authInstance = auth(env);
+    authInstance.setCustomProvider(customProvider);
+    await authInstance.connectSnap();
+    accessToken = await authInstance.getAccessToken();
+    userProfile = await authInstance.getUserProfile();
   } catch (e: any) {
     throw new Error(e.message);
   }
@@ -80,10 +93,6 @@ export const getTokenString = (): string => {
   return sessionStorage.getItem(AUTH_WALLET_TOKEN)
 }
 
-export const getUksTier = (): string => {
-  return sessionStorage.getItem(AUTH_WALLET_USER_PLAN)
-}
-
 export const getUserIdFromJwtToken = () => {
   const token = sessionStorage.getItem(AUTH_WALLET_TOKEN);
   const decoded = jwt.decode(token as string, { complete: true }) as jwt.Jwt;
@@ -93,8 +102,4 @@ export const getUserIdFromJwtToken = () => {
 
 export const clearStorage = () => {
   sessionStorage.clear();
-  localStorage.removeItem(AUTH_WALLET_PAIRING);
-  localStorage.removeItem(AUTH_WALLET_SESSION_NAME);
-  localStorage.removeItem(AUTH_WALLET_TOKEN);
-  localStorage.removeItem(AUTH_WALLET_PROJECTS);
 };

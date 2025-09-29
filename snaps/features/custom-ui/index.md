@@ -3,6 +3,9 @@ description: Display custom user interface components using JSX.
 sidebar_position: 4
 ---
 
+import Tabs from "@theme/Tabs";
+import TabItem from "@theme/TabItem";
+
 # Custom UI
 
 You can display custom user interface (UI) JSX components using the
@@ -13,9 +16,12 @@ implementing the following features:
 - [Home pages](home-pages.md)
 - [Transaction insights](../transaction-insights.md)
 - [Signature insights](../signature-insights.md)
+- [Notifications (expanded view)](../notifications.md#expanded-view)
 
 :::note
-JSX is supported in the MetaMask extension and Flask version 12 and later. New UI components will be added as JSX components. The previous function-based library is deprecated.
+JSX is supported in the MetaMask extension and Flask version 12 and later. 
+New UI components will be added as JSX components. 
+The previous function-based library is deprecated.
 :::
 
 To use custom UI, first install [`@metamask/snaps-sdk`](https://github.com/MetaMask/snaps/tree/main/packages/snaps-sdk)
@@ -27,7 +33,8 @@ yarn add @metamask/snaps-sdk
 
 Then, whenever you're required to return a custom UI component, import the components from the
 SDK at `@metamask/snaps-sdk/jsx` and build your UI with them.
-For example, to display a [`Box`](#box) using [`snap_dialog`](../../reference/snaps-api.md#snap_dialog):
+For example, to display a [`Box`](#box) using 
+[`snap_dialog`](../../reference/snaps-api.md#snap_dialog):
 
 ```javascript title="index.jsx"
 import { Box, Heading, Text } from "@metamask/snaps-sdk/jsx";
@@ -56,11 +63,23 @@ The following custom UI components are available:
 
 ### `Address`
 
-Outputs a formatted text field for an Ethereum address. 
-The address is automatically displayed with a jazzicon and truncated value. 
-Hovering the address shows the full value in a tooltip.
+Outputs a formatted text field for a blockchain address. 
+The address is automatically displayed with a [Jazzicon](https://www.npmjs.com/package/@metamask/jazzicon)
+and truncated value.
+
+#### Props 
+
+- `address`: `string` - A valid Ethereum address, starting with `0x`, or a valid 
+  [CAIP-10](https://github.com/ChainAgnostic/CAIPs/blob/main/CAIPs/caip-10.md) address.
+- `truncate`: `boolean` - (Optional) Whether to truncate the address. The default is `true`.
+- `displayName`: `boolean` - (Optional) Whether to display the internally saved account label in place of the address.
+  The default is `true`.
+- `avatar`: `boolean` - (Optional) Whether to show the address Jazzicon. The default is `true`.
 
 #### Example
+
+<Tabs>
+<TabItem value="Ethereum address">
 
 ```javascript title="index.jsx"
 import { Box, Heading, Address } from "@metamask/snaps-sdk/jsx";
@@ -87,6 +106,105 @@ await snap.request({
         <img src={require("../../assets/custom-ui-address-tooltip.png").default} alt="Address tooltip UI example" width="450px" style={{border: '1px solid #DCDCDC'}} />
     </div>
 </div>
+
+</TabItem>
+<TabItem value="CAIP-10 address">
+
+```javascript title="index.jsx"
+import { Box, Heading, Address } from "@metamask/snaps-sdk/jsx";
+
+await snap.request({
+  method: "snap_dialog",
+  params: {
+    type: "alert",
+    content: (
+      <Box>
+        <Heading>The following is an Ethereum address</Heading>
+        <Address address="eip155:1:0x1234567890123456789012345678901234567890" />
+        <Heading>The following is a Bitcoin address</Heading>
+        <Address address="bip122:000000000019d6689c085ae165831e93:128Lkh3S7CkDTBZ8W7BbpsN3YYizJMp8p6" />
+      </Box>
+    ),
+  },
+});
+```
+
+</TabItem>
+</Tabs>
+
+### `Avatar`
+
+Outputs a [Jazzicon](https://www.npmjs.com/package/@metamask/jazzicon) for an address.
+
+#### Props
+
+- `address`: `string` - A valid [CAIP-10](https://github.com/ChainAgnostic/CAIPs/blob/main/CAIPs/caip-10.md) address.
+- `size`: `string` - (Optional) The size of the avatar. Possible values are `"sm"`, `"md"`, and `"lg"`. The default is `"md"`.
+
+:::note
+MetaMask automatically calculates checksums for EVM addresses (`eip155:`). 
+Addresses for other namespaces are not validated; you should validate them in your Snap.
+:::
+
+#### Example
+
+```js
+export const onHomePage: OnHomePageHandler = async () => {
+  return {
+    content: (
+      <Box>
+        <Avatar address="eip155:1:0x1234567890123456789012345678901234567890" size="lg" />
+        <Avatar address="bip122:000000000019d6689c085ae165831e93:128Lkh3S7CkDTBZ8W7BbpsN3YYizJMp8p6" />
+      </Box>
+    ),
+  };
+};
+```
+
+### `Banner`
+
+Outputs a banner that can be used to display important messages with different severity levels.
+
+#### Props
+
+- `title`: `string` - The title of the banner.
+- `severity` - The severity level of the banner.
+  Possible values are `"danger"`, `"info"`, `"success"`, and `"warning"`.
+- `children` - The content to display in the banner.
+  This can include [`Text`](#text), [`Link`](#link) [`Icon`](#icon), [`Button`](#button), and [`Skeleton`](#skeleton) components.
+
+#### Example
+
+```javascript title="index.jsx"
+import { Box, Banner, Text, Link } from "@metamask/snaps-sdk/jsx";
+
+await snap.request({
+  method: "snap_dialog",
+  params: {
+    type: "alert",
+    content: (
+      <Box>
+        <Banner title="Important Update" severity="info">
+          <Text>A new version is available!</Text>
+          <Link href="https://docs.metamask.io">Learn more</Link>
+        </Banner>
+
+        <Banner title="Warning" severity="warning">
+          <Text>Please review transaction details carefully.</Text>
+        </Banner>
+
+        <Banner title="Success" severity="success">
+          <Text>Transaction completed successfully.</Text>
+        </Banner>
+
+        <Banner title="Error" severity="danger">
+          <Text>Unable to process transaction.</Text>
+        </Banner>
+      </Box>
+    ),
+  },
+});
+```
 
 ### `Bold`
 
@@ -125,6 +243,8 @@ Outputs a box, which can be used as a container for other components.
 - `alignment` - (Optional) The alignment of the elements inside the box.
   Possible values are `"start"`, `"center"`, `"end"`, `"space-between"`, and `"space-around"`.
   The default is `"start"`.
+- `center`: `boolean` - (Optional) Whether to center the children within the box.
+  The default is `false`.
 
 #### Example
 
@@ -139,6 +259,7 @@ module.exports.onHomePage = async () => {
         <Box
           direction="horizontal"
           alignment="space-around"
+          center="true"
         >
           <Text>Feature 1</Text>
           <Text>Feature 2</Text>
@@ -166,8 +287,8 @@ For use in [interactive UI](interactive-ui.md).
 - `type` - (Optional) The type of button.
   Possible values are `"button"` and `"submit"`.
   The default is `"button"`.
-- `name`: `string` - (Optional) The name that will be sent to [`onUserInput`](../../reference/entry-points.md#onuserinput)
-  when a user selects the button.
+- `name`: `string` - (Optional) The name that will be sent to 
+  [`onUserInput`](../../reference/entry-points.md#onuserinput) when a user selects the button.
 - `variant` - (Optional) Determines the appearance of the button.
   Possible values are `"primary"` and `"destructive"`.
   The default is `"primary"`.
@@ -203,6 +324,68 @@ await snap.request({
 <img src={require("../../assets/custom-ui-button.png").default} alt="Button UI example" width="450px" style={{border: "1px solid #DCDCDC"}} />
 </p>
 
+### `Card`
+
+Outputs a card component which is used to display values in a card structure. 
+
+:::info
+Unlike many `Card` components from other UI libraries, the Snaps `Card` does not have any shape.
+It is only used for layout. To give a shape to a `Card`, wrap it in a [`Section`](#section) 
+component.
+:::
+
+#### Props
+
+- `title`: `Array<string | Address>` - The title of the card, can be a string or an 
+  [`Address`](#address).
+- `value`: `string` - The value, shown on the right side. 
+- `image`: `string` - (Optional) An image shown on the left side. Accepts inline SVG.
+- `description`: `string` - (Optional) A description, shown below the title.
+- `extra`: `string` - (Optional) Additional text shown below the value.
+
+#### Example
+
+```js
+import icon from "./../img/icon.svg"
+
+export const onHomePage: OnHomePageHandler = async () => {
+  return {
+    content: (
+      <Box>
+        <Card 
+          image={icon} 
+          title="Card title" 
+          description="Card description" 
+          value="Card value" 
+          extra="Extra value"
+        />
+        <Card 
+          title="Minimal card" 
+          value="Example value" 
+        />
+        <Section>
+          <Card 
+            image={icon} 
+            title="Card title" 
+            description="Card description" 
+            value="Card value" 
+            extra="Extra value"
+          />
+          <Card 
+            title="Minimal card" 
+            value="Example value" 
+          />
+        </Section>
+      </Box>
+    ),
+  };
+};
+```
+
+<p align="center">
+<img src={require("../../assets/custom-ui-card.png").default} alt="Card UI example" width="450px" style={{border: "1px solid #DCDCDC"}} />
+</p>
+
 ### `Checkbox`
 
 Outputs a checkbox for use in [interactive UI](interactive-ui.md).
@@ -212,8 +395,7 @@ Outputs a checkbox for use in [interactive UI](interactive-ui.md).
 - `name`: `string` - The name sent to [`onUserInput`](../../reference/entry-points.md#onuserinput).
 - `checked`: `boolean` - (Optional) Whether the checkbox is checked.
 - `label`: `string` - (Optional) The label for the checkbox.
-- `variant` - (Optional) The variant of the checkbox.
-  Possible values are `"default"` and `"toggle"`.
+- `variant` - (Optional) The variant of the checkbox. Possible values are `"default"` and `"toggle"`.
   The default is `"default"`.
 
 #### Example
@@ -238,6 +420,56 @@ const interfaceId = await snap.request({
 <img src={require("../../assets/custom-ui-checkbox.png").default} alt="Checkbox UI example" width="450px" style={{border: "1px solid #DCDCDC"}} />
 </p>
 
+### `Container`
+
+Outputs a container component that can hold a box of content and an optional footer. This is useful for creating structured layouts with action buttons at the bottom in [custom dialogs](dialogs.md#display-a-custom-dialog).
+
+#### Props
+
+- `backgroundColor` - (Optional) The background color of the container.
+  Possible values are `"default"` and `"alternative"`.
+  The default is `"default"`.
+- `children`: The contents of the container.
+  This can be a single [`Box`](#box) component, or an array containing a [`Box`](#box) component and a [`Footer`](#footer) component.
+
+#### Example
+
+```javascript title="index.jsx"
+import { Container, Box, Footer, Text, Button } from "@metamask/snaps-sdk/jsx";
+
+await snap.request({
+  method: "snap_dialog",
+  params: {
+    content: (
+      <Container backgroundColor="default">
+        <Box>
+          <Text>Are you sure you want to proceed with this transaction?</Text>
+          <Text>Gas fees: 0.005 ETH</Text>
+        </Box>
+        <Footer>
+          <Button name="cancel" variant="destructive">Cancel</Button>
+          <Button name="confirm">Confirm</Button>
+        </Footer>
+      </Container>
+    ),
+  },
+});
+
+// Example without footer
+await snap.request({
+  method: "snap_dialog",
+  params: {
+    content: (
+      <Container backgroundColor="alternative">
+        <Box>
+          <Text>Simple container without footer</Text>
+        </Box>
+      </Container>
+    ),
+  },
+});
+```
+
 ### `Copyable`
 
 Outputs a read-only text field with a copy-to-clipboard shortcut.
@@ -245,7 +477,8 @@ Outputs a read-only text field with a copy-to-clipboard shortcut.
 #### Props
 
 - `value`: `string` - The value to copy when the user clicks on the copyable element.
-- `sensitive`: `boolean` - (Optional) Indicates whether the value is sensitive. If `true`, the value will be hidden when the user is not interacting with the copyable element.
+- `sensitive`: `boolean` - (Optional) Indicates whether the value is sensitive. If `true`, the 
+  value will be hidden when the user is not interacting with the copyable element.
 
 #### Example
 
@@ -352,9 +585,11 @@ Outputs a form field, wrapping an element to give it a label and optional error.
 #### Props
 
 - `label`: `string` - The label for the wrapped element.
-- `error`: `string` - (Optional) Any error for the wrapped element. Setting this changes the style of the wrapped element to show that there is an error.
+- `error`: `string` - (Optional) Any error for the wrapped element. Setting this changes the style 
+  of the wrapped element to show that there is an error.
 - `children` - The element to be wrapped.
-  This can be a [`Dropdown`](#dropdown), [`Input`](#input), [`Selector`](#selector), or [`RadioGroup`](#radiogroup) component.
+  This can be a [`Dropdown`](#dropdown), [`Input`](#input), [`Selector`](#selector), or 
+  [`RadioGroup`](#radiogroup) component.
 
 #### Example
 
@@ -442,31 +677,85 @@ export const onUserInput = async ({ id, event }) => {
 <img src={require("../../assets/custom-ui-file-input.png").default} alt="File input UI example" width="450px" style={{border: "1px solid #DCDCDC"}} />
 </p>
 
+### `Footer`
+
+Outputs a footer that can contain one or two buttons. This component is typically used within a [`Container`](#container) to create action buttons at the bottom of a dialog or panel.
+
+#### Props
+
+- `children` - The contents of the footer.
+  This can be one or two [`Button`](#button) components.
+
+#### Example
+
+```javascript title="index.jsx"
+import { Container, Box, Footer, Text, Button } from "@metamask/snaps-sdk/jsx";
+
+// Example with two buttons
+await snap.request({
+  method: "snap_dialog",
+  params: {
+    content: (
+      <Container>
+        <Box>
+          <Text>Delete this item?</Text>
+        </Box>
+        <Footer>
+          <Button name="cancel">Cancel</Button>
+          <Button name="delete" variant="destructive">Delete</Button>
+        </Footer>
+      </Container>
+    ),
+  },
+});
+
+// Example with single button
+await snap.request({
+  method: "snap_dialog",
+  params: {
+    content: (
+      <Container>
+        <Box>
+          <Text>Operation completed successfully.</Text>
+        </Box>
+        <Footer>
+          <Button name="close">Close</Button>
+        </Footer>
+      </Container>
+    ),
+  },
+});
+```
+
 ### `Form`
 
 Outputs a form for use in [interactive UI](interactive-ui.md).
 
 #### Props
 
-- `name`: `string` - The name that will be sent to [`onUserInput`](../../reference/entry-points.md#onuserinput)
-  when a user interacts with the form.
+- `name`: `string` - The name that will be sent to 
+  [`onUserInput`](../../reference/entry-points.md#onuserinput) when a user interacts with the form.
 - `children`: `array` - An array of [`Input`](#input) or [`Button`](#button) components.
 
 #### Example
 
 ```js
-import { Form, Input, Button } from "@metamask/snaps-sdk/jsx";
+import { Box, Section, Form, Input, Button } from "@metamask/snaps-sdk/jsx";
 
 const interfaceId = await snap.request({
   method: "snap_createInterface",
   params: {
     ui: (
-      <Form name="form-to-fill">
-        <Field label="First Name">
-          <Input name="firstName" placeholder="Enter your first name" />
-        </Field>
-        <Button type="submit">Submit</Button>
-      </Form>
+      <Box>
+        <Section>
+          <Form name="form-to-fill">
+            <Field label="First Name">
+              <Input name="firstName" placeholder="Enter your first name" />
+            </Field>
+            <Button type="submit">Submit</Button>
+          </Form>
+        </Section>
+      </Box>
     ),
   },
 });
@@ -488,6 +777,11 @@ await snap.request({
 
 Outputs a heading.
 This is useful for [`Box`](#box) titles.
+
+#### Props
+
+- `size`: `string` - (Optional) The size of the heading. Possible values are `"sm"`, `"md"`, and 
+  `"lg"`. The default is `"sm"`.
 
 #### Example
 
@@ -556,7 +850,8 @@ This component takes an inline SVG.
 It does not support remote URLs.
 
 You can import SVG, PNG, and JPEG files using an import statement.
-These files are automatically imported as SVG strings, so you can pass them directly to the `Image` component.
+These files are automatically imported as SVG strings, so you can pass them directly to the 
+`Image` component.
 
 The SVG is rendered within an `<img>` tag, which prevents JavaScript or interaction events from
 being supported.
@@ -607,13 +902,20 @@ Outputs an input component for use in [interactive UI](interactive-ui.md).
 #### Props
 
 - `name`: `string` - The name that will be used as a key to the event sent to
-  [`onUserInput`](../../reference/entry-points.md#onuserinput) when the containing form is submitted.
+  [`onUserInput`](../../reference/entry-points.md#onuserinput) when the containing form is 
+  submitted.
 - `type` - (Optional) The type of input.
   Possible values are `"text"`, `"number"`, and `"password"`.
   The default is `"text"`.
 - `placeholder`: `string` - (Optional) The text displayed when the input is empty.
 - `label`: `string` - (Optional) The text displayed alongside the input to label it.
 - `value`: `string` - (Optional) The default value of the input.
+- `min`: `string` - (Optional) The minimum value of the input field. Only applicable to the input
+  type `"number"`.
+- `max`: `string` - (Optional) The maximum value of the input field. Only applicable to the input 
+  type `"number"`.
+- `step`: `string` - (Optional) The step value of the input field. Only applicable to the input
+  type `"number"`.
 
 #### Example
 
@@ -678,8 +980,28 @@ Outputs a clickable link.
 
 #### Props
 
-- `href`: `string` - The URL to point to. This must be an HTTPS URL.
-- `children`: `Array<string | Bold | Italic>` - The link text.
+- `href`: `string` - The URL to point to. Supported schemes are `https:`, `mailto:`, and 
+  `metamask:`. `http:` is not allowed.
+- `children`: `Array<string | Bold | Italic | Address>` - The link text, or an 
+  [`Address`](#address).
+
+#### About `metamask:` URLs
+
+A Snap can link to the following screens using the `metamask:` scheme: 
+
+- `metamask://client/` - Leads to the main screen of MetaMask.
+- `metamask://snap/[Snap ID]/home/` - Leads to the Snap's 
+  [home page](../custom-ui/home-pages.md), or the Snap's settings page if it does not have a home 
+  page. Valid Snap IDs are npm IDs beginning with `npm:`, such as 
+  `metamask://snap/npm:@consensys/starknet-snap/home`, or `local:`, such as 
+  `metamask://snap/local:http://localhost:8080/home`. Consider using 
+  [environment variables](../../how-to/use-environment-variables.md) so you can have different 
+  Snap IDs for local testing and production.
+
+:::warning
+MetaMask will throw an error if the URL is not valid or if the URL leads to a Snap that is not 
+installed. 
+:::
 
 #### Example
 
@@ -753,8 +1075,8 @@ Outputs a row with a label and value, which can be used for key-value data.
 - `variant` - (Optional) The variant of the label.
   Possible values are `"default"`, `"error"`, and `"warning"`.
   The default is `"default"`.
-- `children` - The value of the row, which can be a [`Text`](#text), [`Image`](#image), or
-  [`Address`](#address) component.
+- `children` - The value of the row, which can be a [`Text`](#text), [`Image`](#image), 
+  [`Address`](#address), [`Link`](#link), or [`Value`](#value) component.
 
 #### Example
 
@@ -781,6 +1103,40 @@ await snap.request({
 
 <p align="center">
 <img src={require("../../assets/custom-ui-row.png").default} alt="Row UI example" width="450px" style={{border: "1px solid #DCDCDC"}} />
+</p>
+
+### `Section` 
+
+Outputs a styled container for use in [dialogs](dialogs.md) and [home pages](home-pages.md). 
+
+#### Props
+
+- `direction` - (Optional) The direction in which elements flow inside the box.
+  Possible values are `"horizontal"` and `"vertical"`.
+  The default is `"vertical"`. 
+- `alignment` - (Optional) The alignment of the elements inside the box.
+  Possible values are `"start"`, `"center"`, `"end"`, `"space-between"`, and `"space-around"`.
+  The default is `"start"`.
+
+#### Example
+
+```js
+export const onHomePage: OnHomePageHandler = async () => {
+  return {
+    content: (
+      <Box>
+        <Section>
+          <Heading>Hello world!</Heading>
+          <Text>This text appears in a container with rounded corners.</Text>
+        </Section>
+      </Box>
+    ),
+  };
+};
+```
+
+<p align="center">
+<img src={require("../../assets/custom-ui-section.png").default} alt="Section UI example" width="450px" style={{border: "1px solid #DCDCDC"}} />
 </p>
 
 ### `Selector`
@@ -820,9 +1176,39 @@ const interfaceId = await snap.request({
 <img src={require("../../assets/custom-ui-selector.png").default} alt="Selector UI example" width="450px" />
 </p>
 
+### `Skeleton`
+
+Outputs an animated loading container.
+
+#### Props
+
+- `width`: `Array<number | string>` - (Optional) The width of the skeleton. The default is `"100%"`.
+- `height`: `Array<number | string>` - (Optional) The height of the skeleton. The default is `22`.
+- `borderRadius`: `string` - (Optional) The radius of the corners. Possible values are `"none"`, `"medium"` or `"full"`.
+  The default is `"medium"`.
+
+#### Example
+
+```javascript title="index.jsx"
+import { Box, Heading, Skeleton } from "@metamask/snaps-sdk/jsx";
+
+await snap.request({
+  method: "snap_dialog",
+  params: {
+    type: "alert",
+    content: (
+      <Box>
+        <Heading>Please wait...</Heading>
+        <Skeleton height={32} width="50%" borderRadius="full" />
+      </Box>
+    ),
+  },
+});
+```
+
 ### `Spinner`
 
-Outputs a loading indicator.
+Outputs an animated loading indicator.
 
 #### Example
 
@@ -859,6 +1245,8 @@ Outputs text.
 - `alignment` - (Optional) The alignment of the text.
   Possible values are `"start"`, `"center"`, and `"end"`.
   The default is `"start"`.
+- `children` - The content to display.
+  This can include strings, and [`Bold`](#bold), [`Italic`](#italic), [`Icon`](#icon), [`Link`](#link), and [`Skeleton`](#skeleton) components.
 
 
 #### Example
@@ -920,6 +1308,53 @@ await snap.request({
 <p align="center">
 <img src={require("../../assets/custom-ui-tooltip.png").default} alt="Tooltip UI example" width="450px" style={{border: "1px solid #DCDCDC"}} />
 </p>
+
+### `Value`
+
+Outputs a component that displays two text values side by side. This component can only be used as a child of the [`Row`](#row) component.
+
+#### Props
+
+- `value` - The value shown on the right side.
+  This can be a string or a [`Text`](#text) component.
+- `extra` - The extra text shown on the left side.
+  This can be a string or a [`Text`](#text) component.
+
+#### Example
+
+```javascript title="index.jsx"
+import { Box, Row, Text, Value } from "@metamask/snaps-sdk/jsx";
+
+await snap.request({
+  method: "snap_dialog",
+  params: {
+    type: "alert",
+    content: (
+      <Box>
+        <Row label="Transaction Amount">
+          <Value value="0.05 ETH" extra="$200" />
+        </Row>
+        
+        {/* Example with styled text */}
+        <Row label="Gas Fee">
+          <Value 
+            value={<Text color="error">0.003 ETH</Text>} 
+            extra={<Text color="error">$12</Text>} 
+          />
+        </Row>
+        
+        {/* Example with different text colors */}
+        <Row label="Balance After">
+          <Value 
+            value={<Text color="success">1.25 ETH</Text>} 
+            extra={<Text color="muted">$2,500</Text>} 
+          />
+        </Row>
+      </Box>
+    ),
+  },
+});
+```
 
 ## Emojis
 
